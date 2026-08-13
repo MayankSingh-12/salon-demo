@@ -6,74 +6,118 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const services = [
   {
     number: "01",
-    title: "Hair architecture",
-    eyebrow: "Cut · Style · Texture",
-    copy: "Shape built around your face, movement and real routine — never a cut borrowed from somebody else.",
-    details: ["Consultation-led cuts", "Styling & texture", "Hair rituals"],
-    image: "https://images.pexels.com/photos/18186525/pexels-photo-18186525.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    alt: "Stylist making a precise haircut with scissors and comb",
-    credit: "Godwin Torres / Pexels",
-    source: "https://www.pexels.com/photo/hair-cutting-in-salon-in-close-up-view-18186525/",
+    title: "Bridal makeup",
+    eyebrow: "Skin · Eyes · Finish",
+    copy: "Indian bridal makeup shaped around your features, outfit, jewellery and celebration — radiant in person and camera-ready.",
+    details: ["Bridal makeup", "Pre-wedding looks", "Party makeup"],
+    image: "/images/indian-bridal-makeup.webp",
+    alt: "Indian makeup artist applying refined eye makeup to an Indian bride",
   },
   {
     number: "02",
-    title: "Dimensional colour",
-    eyebrow: "Tone · Light · Depth",
-    copy: "Colour designed in conversation with skin tone, hair history and the way light follows you through the day.",
-    details: ["Global colour", "Highlights & balayage", "Root & gloss work"],
-    image: "https://images.pexels.com/photos/8467970/pexels-photo-8467970.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    alt: "Hair swatches and salon care products arranged for a colour consultation",
-    credit: "Nataliya Vaitkevich / Pexels",
-    source: "https://www.pexels.com/photo/hair-products-laying-on-a-hair-8467970/",
+    title: "Bridal hairstyles",
+    eyebrow: "Buns · Braids · Flowers",
+    copy: "From traditional bridal buns to soft braids and contemporary styles, finished securely for every ceremony.",
+    details: ["Bridal buns", "Braids & florals", "Veil & dupatta setting"],
+    image: "/images/indian-bridal-hair.webp",
+    alt: "Indian bridal bun with jasmine flowers while a stylist sets the dupatta",
   },
   {
     number: "03",
-    title: "Skin rituals",
-    eyebrow: "Restore · Refine · Glow",
-    copy: "Unhurried, skin-conscious care with a considered consultation before every ritual.",
-    details: ["Face rituals", "Body care", "Essential grooming"],
-    image: "https://images.pexels.com/photos/19666193/pexels-photo-19666193.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    alt: "Hands pouring skincare oil during a warm-toned ritual",
-    credit: "Jonathan Borba / Pexels",
-    source: "https://www.pexels.com/photo/putting-skincare-oil-on-hands-19666193/",
+    title: "Women’s haircuts",
+    eyebrow: "Cut · Shape · Finish",
+    copy: "Consultation-led women’s cuts shaped for your face, texture and everyday routine.",
+    details: ["Layered cuts", "Bobs & trims", "Wash & finish"],
+    image: "/images/womens-haircut.webp",
+    alt: "Indian woman receiving a precise layered haircut in a women’s salon",
   },
   {
     number: "04",
-    title: "Bridal artistry",
-    eyebrow: "Beauty · Hair · Draping",
-    copy: "A complete look that reads beautifully in person, in motion and in every frame that lasts.",
-    details: ["Bridal makeup", "Occasion hair", "Draping & finishing"],
-    image: "https://images.pexels.com/photos/16440255/pexels-photo-16440255.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    alt: "Rear view of a bridal bun finished with a delicate floral comb",
-    credit: "Filipp Romanovski / Pexels",
-    source: "https://www.pexels.com/photo/thin-flowers-in-woman-hair-16440255/",
+    title: "Women’s hairstyling",
+    eyebrow: "Blow-dry · Curls · Updos",
+    copy: "Polished styling for weddings, parties and everyday confidence, tailored to your hair and occasion.",
+    details: ["Blow-dries", "Curls & waves", "Occasion updos"],
+    image: "/images/womens-hair-colour.webp",
+    alt: "Polished dimensional waves on an Indian woman’s long dark hair",
   },
 ];
 
 const gallery = [
   {
-    src: "https://images.pexels.com/photos/8558434/pexels-photo-8558434.jpeg?auto=compress&cs=tinysrgb&w=1400",
-    alt: "Makeup brushes and cosmetic details arranged on dark slate",
+    id: "bridal-makeup",
+    src: "/images/indian-bridal-makeup.webp",
+    alt: "Indian bridal makeup application in a warm bridal suite",
+    label: "Bridal makeup",
     className: "gallery-portrait",
   },
   {
-    src: "https://images.pexels.com/photos/3992874/pexels-photo-3992874.jpeg?auto=compress&cs=tinysrgb&w=1400",
-    alt: "Professional salon tools arranged at a workstation",
+    id: "haircut",
+    src: "/images/womens-haircut.webp",
+    alt: "Layered haircut for an Indian woman",
+    label: "Women’s haircut",
     className: "gallery-landscape",
   },
   {
-    src: "https://images.pexels.com/photos/7019459/pexels-photo-7019459.jpeg?auto=compress&cs=tinysrgb&w=1400",
-    alt: "Hands applying essential oil during a skincare ritual",
+    id: "bridal-hair",
+    src: "/images/indian-bridal-hair.webp",
+    alt: "Indian bridal bun with jasmine gajra and red dupatta",
+    label: "Bridal hairstyle",
     className: "gallery-portrait",
   },
   {
-    src: "https://images.pexels.com/photos/16440255/pexels-photo-16440255.jpeg?auto=compress&cs=tinysrgb&w=1400",
-    alt: "Bridal hair detail with a pearl and floral comb",
+    id: "bridal-details",
+    src: "/images/indian-bridal-details.webp",
+    alt: "Mehndi hands arranging kundan jewellery with jasmine and bridal accessories",
+    label: "Bridal details",
+    className: "gallery-landscape",
+  },
+  {
+    id: "bride-feature",
+    src: "/images/indian-bride-feature.webp",
+    alt: "Indian bride in ivory and deep red with finished makeup and hair",
+    label: "Complete bridal look",
     className: "gallery-portrait",
   },
   {
+    id: "hair-finish",
+    src: "/images/womens-hair-colour.webp",
+    alt: "Glossy dimensional waves on long dark Indian hair",
+    label: "Women’s hairstyling",
+    className: "gallery-portrait",
+  },
+  {
+    id: "makeup-tools",
+    src: "https://images.pexels.com/photos/8558434/pexels-photo-8558434.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    alt: "Makeup brushes and cosmetic details arranged on dark slate",
+    label: "Makeup preparation",
+    className: "gallery-portrait",
+  },
+  {
+    id: "salon-tools",
+    src: "https://images.pexels.com/photos/3992874/pexels-photo-3992874.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    alt: "Professional women’s haircut tools arranged at a workstation",
+    label: "Hair craft",
+    className: "gallery-landscape",
+  },
+  {
+    id: "bridal-hair-detail",
+    src: "/images/indian-bridal-hair.webp",
+    alt: "Close detail of jasmine flowers around an Indian bridal bun",
+    label: "Gajra detail",
+    className: "gallery-portrait gallery-detail-hair",
+  },
+  {
+    id: "bridal-makeup-detail",
+    src: "/images/indian-bridal-makeup.webp",
+    alt: "Close detail of refined Indian bridal eye makeup and kundan jewellery",
+    label: "Makeup detail",
+    className: "gallery-portrait gallery-detail-makeup",
+  },
+  {
+    id: "beauty-flatlay",
     src: "https://images.pexels.com/photos/7256160/pexels-photo-7256160.jpeg?auto=compress&cs=tinysrgb&w=1400",
     alt: "Neutral-toned makeup brushes, compact and sponges",
+    label: "Beauty palette",
     className: "gallery-landscape",
   },
 ];
@@ -82,7 +126,7 @@ function Logo({ inverse = false, inactive = false }: { inverse?: boolean; inacti
   return (
     <a className={`logo${inverse ? " logo-inverse" : ""}`} href="#top" aria-label="Aurelle, back to top" aria-hidden={inactive || undefined} inert={inactive || undefined}>
       <span className="logo-word">Aurelle</span>
-      <span className="logo-sub">Salon concept</span>
+      <span className="logo-sub">Bridal & women’s hair</span>
     </a>
   );
 }
@@ -162,13 +206,13 @@ function BookingPanel({ open, onClose, initialService }: { open: boolean; onClos
       <button className="booking-scrim" onClick={closePanel} tabIndex={-1} aria-label="Close booking panel" />
       <aside ref={panel} className="booking-panel" role="dialog" aria-modal="true" aria-labelledby="booking-title">
         <div className="booking-panel-top">
-          <span className="micro-label">Private appointment</span>
+          <span className="micro-label">Bridal & hair enquiry</span>
           <button className="icon-button" onClick={closePanel} aria-label="Close booking panel">Close ×</button>
         </div>
         {!sent ? (
           <>
-            <h2 id="booking-title">Begin with a conversation.</h2>
-            <p>Tell us what you have in mind. This concept form demonstrates the booking experience and does not send personal data.</p>
+            <h2 id="booking-title">Plan your look.</h2>
+            <p>Tell us about your bridal makeup, hairstyle or haircut. This demo form does not send personal data.</p>
             <form className="booking-form" onSubmit={submit}>
               <label>
                 <span>Your name</span>
@@ -182,13 +226,11 @@ function BookingPanel({ open, onClose, initialService }: { open: boolean; onClos
                 <span>I’m interested in</span>
                 <select name="service" value={selectedService} onChange={(event) => setSelectedService(event.target.value)}>
                   {services.map((service) => <option key={service.title}>{service.title}</option>)}
-                  <option>Hands & feet</option>
-                  <option>Modern grooming</option>
                 </select>
               </label>
               <label>
                 <span>What would you love to explore?</span>
-                <textarea name="note" rows={3} placeholder="A cut, a colour shift, an event…" />
+                <textarea name="note" rows={3} placeholder="Bridal makeup, a bun, a haircut…" />
               </label>
               <button className="button button-dark button-full" type="submit">
                 Send enquiry <Arrow />
@@ -198,7 +240,7 @@ function BookingPanel({ open, onClose, initialService }: { open: boolean; onClos
         ) : (
           <div className="booking-success" aria-live="polite">
             <span className="success-mark">A</span>
-            <h2 ref={successHeading} id="booking-title" tabIndex={-1}>A beautiful beginning.</h2>
+            <h2 ref={successHeading} id="booking-title" tabIndex={-1}>Your look starts here.</h2>
             <p>This demo enquiry was completed locally. Connect the form to your preferred booking system before launch.</p>
             <button className="text-link" onClick={closePanel}>Return to the experience <Arrow direction="right" /></button>
           </div>
@@ -212,7 +254,7 @@ export default function Home() {
   const [activeService, setActiveService] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [bookingService, setBookingService] = useState("Hair architecture");
+  const [bookingService, setBookingService] = useState("Bridal makeup");
   const [scrolled, setScrolled] = useState(false);
   const menuPanel = useRef<HTMLDivElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -276,7 +318,7 @@ export default function Home() {
     };
   }, [menuOpen]);
 
-  const openBooking = (service = "Hair architecture") => {
+  const openBooking = (service = "Bridal makeup") => {
     setMenuOpen(false);
     setBookingService(service);
     setBookingOpen(true);
@@ -286,8 +328,8 @@ export default function Home() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
-    name: "Aurelle (Fictional Salon Concept)",
-    description: "A fictional luxury salon concept for hair, colour, skin rituals, grooming and bridal artistry.",
+    name: "Aurelle (Fictional Indian Bridal & Women’s Hair Studio)",
+    description: "A fictional women-only New Delhi beauty concept for Indian bridal makeup, bridal hairstyles, women’s haircuts and occasion styling.",
     areaServed: "New Delhi",
   };
 
@@ -322,23 +364,23 @@ export default function Home() {
           })}
         </nav>
         <button className="button button-light" onClick={() => openBooking()}>Book an appointment <Arrow /></button>
-        <p>Fictional New Delhi salon concept</p>
+        <p>Fictional women-only bridal & hair concept · New Delhi</p>
       </div>
 
       <main id="main-content" inert={menuOpen || bookingOpen || undefined}>
         <section className="hero" id="top" aria-labelledby="hero-title">
           <div className="hero-inner">
             <div className="hero-copy">
-              <div className="hero-kicker"><span /> New Delhi · Hair · Skin · Bridal</div>
-              <h1 id="hero-title">Beauty,<br /><em>authored.</em></h1>
-              <p>Hair, skin and artistry considered as one complete expression — yours.</p>
+              <div className="hero-kicker"><span /> New Delhi · Indian bridal beauty · Women’s hair</div>
+              <h1 id="hero-title">For every bride,<br /><em>beautifully you.</em></h1>
+              <p>Indian bridal makeup, bridal hairstyles and women’s haircuts — designed around your features, outfit and occasion.</p>
               <div className="hero-actions">
-                <button className="button button-light" onClick={() => openBooking()}>Book appointment <Arrow /></button>
-                <a className="text-link text-link-light" href="#services">Explore the edit <Arrow direction="right" /></a>
+                <button className="button button-light" onClick={() => openBooking()}>Plan your look <Arrow /></button>
+                <a className="text-link text-link-light" href="#services">Explore services <Arrow direction="right" /></a>
               </div>
             </div>
             <div className="hero-visual" aria-hidden="true">
-              <img src={services[0].image} alt="" fetchPriority="high" />
+              <img src="/images/indian-bride-feature.webp" alt="" fetchPriority="high" />
               <div className="hero-visual-wash" />
             </div>
             <div className="hero-side-note"><span>Scroll to discover</span><i /></div>
@@ -348,10 +390,10 @@ export default function Home() {
 
         <section className="manifesto section-pad" id="about">
           <div className="manifesto-layout">
-            <SectionLabel number="01">Our point of view</SectionLabel>
-            <h2 data-reveal>Ritual becomes craft.<br />Craft becomes <em>confidence.</em></h2>
+            <SectionLabel number="01">Why Aurelle</SectionLabel>
+            <h2 data-reveal>Every bridal look<br />begins with <em>you.</em></h2>
             <div className="manifesto-aside" data-reveal>
-              <p>Aurelle imagines a salon where consultation is not a formality and every detail belongs to the same visual story.</p>
+              <p>Aurelle imagines a women-only studio for Indian brides, bringing makeup, hair and finishing into one considered look.</p>
               <a className="text-link" href="#experience">Inside the experience <Arrow direction="right" /></a>
             </div>
           </div>
@@ -359,15 +401,15 @@ export default function Home() {
 
         <section className="services section-pad" id="services" aria-labelledby="services-title">
           <div className="services-heading">
-            <SectionLabel number="02">The service edit</SectionLabel>
-            <h2 id="services-title" data-reveal>Designed around<br />the way you <em>move.</em></h2>
+            <SectionLabel number="02">Bridal & hair services</SectionLabel>
+            <h2 id="services-title" data-reveal>For brides.<br />For every <em>occasion.</em></h2>
           </div>
           <div className="service-editor">
             <div className="service-visual" data-reveal>
               {services.map((service, index) => (
                 <figure className={index === activeService ? "is-active" : ""} key={service.title} aria-hidden={index !== activeService} inert={index === activeService ? undefined : true}>
                   <img src={service.image} alt={index === activeService ? service.alt : ""} loading={index === 0 ? "eager" : "lazy"} />
-                  <figcaption><a href={service.source} target="_blank" rel="noreferrer">Photo: {service.credit}</a></figcaption>
+                  <figcaption>Original AI concept image</figcaption>
                 </figure>
               ))}
               <span className="service-count">0{activeService + 1} / 04</span>
@@ -391,7 +433,7 @@ export default function Home() {
                   </span>
                 </button>
               ))}
-              <p className="service-footnote">Also imagined for hands & feet, nails, makeup and modern barbering.</p>
+              <p className="service-footnote">Women-only services focused on Indian bridal beauty, haircuts and hairstyling.</p>
             </div>
           </div>
         </section>
@@ -403,21 +445,21 @@ export default function Home() {
               <a className="photo-credit" href="https://unsplash.com/photos/a-modern-hair-salon-interior-with-stylish-chairs-and-mirrors-_Fy7Kq0w6OI" target="_blank" rel="noreferrer">Photo: Barney Goodman / Unsplash</a>
             </div>
             <div className="experience-card" data-reveal>
-              <SectionLabel number="03">The Aurelle ritual</SectionLabel>
-              <h2 id="experience-title">Quiet luxury.<br />Visible <em>craft.</em></h2>
-              <p>We begin by listening. Then we look at shape, tone, texture, occasion and upkeep — because the most luxurious result is the one that still feels like you.</p>
+              <SectionLabel number="03">The Aurelle consultation</SectionLabel>
+              <h2 id="experience-title">One vision.<br />Every detail <em>considered.</em></h2>
+              <p>We begin with your features, outfit, jewellery, hair texture and ceremony schedule — then shape one cohesive look that feels unmistakably yours.</p>
               <button className="text-link" onClick={() => openBooking()}>Start your consultation <Arrow direction="right" /></button>
             </div>
           </div>
         </section>
 
-        <section className="process section-pad" aria-label="The salon process">
+        <section className="process section-pad" aria-label="Bridal and hair consultation process">
           <SectionLabel number="04">How it feels</SectionLabel>
           <div className="process-list">
             {[
-              ["01", "Consult", "We listen before we recommend — your routine, references and non-negotiables."],
-              ["02", "Craft", "Technique is chosen for the result, never the trend alone."],
-              ["03", "Complete", "Finishing and aftercare make the look live beautifully beyond the chair."],
+              ["01", "Consult", "We understand your outfit, jewellery, references, hair and comfort."],
+              ["02", "Design", "Makeup and hair are planned as one complete Indian bridal look."],
+              ["03", "Finish", "The final styling is secured, camera-ready and still feels like you."],
             ].map(([number, title, copy]) => (
               <article key={title} data-reveal>
                 <span>{number}</span>
@@ -430,34 +472,34 @@ export default function Home() {
 
         <section className="work" id="work" aria-labelledby="work-title">
           <div className="work-heading section-pad">
-            <SectionLabel number="05">The work</SectionLabel>
-            <h2 id="work-title" data-reveal>Made to be<br /><em>remembered.</em></h2>
-            <p>Selected licensed imagery sets the tone for this fictional portfolio. Replace with the salon’s own transformations before launch.</p>
+            <SectionLabel number="05">Indian bridal inspiration</SectionLabel>
+            <h2 id="work-title" data-reveal>Looks for every<br /><em>celebration.</em></h2>
+            <p>A curated demo gallery of Indian bridal makeup, hairstyles and women’s hair artistry. Images are for project presentation only.</p>
           </div>
-          <div className="gallery" aria-label="Salon inspiration gallery">
+          <div className="gallery" aria-label="Indian bridal makeup and women’s hairstyle gallery">
             {gallery.map((item, index) => (
-              <figure className={item.className} key={item.src} data-reveal>
+              <figure className={item.className} key={item.id} data-reveal>
                 <img src={item.src} alt={item.alt} loading="lazy" />
-                <figcaption><span>0{index + 1}</span><span>Aurelle study</span></figcaption>
+                <figcaption><span>{String(index + 1).padStart(2, "0")}</span><span>{item.label}</span></figcaption>
               </figure>
             ))}
           </div>
-          <p className="gallery-credit">Gallery photography via <a href="https://www.pexels.com/" target="_blank" rel="noreferrer">Pexels</a>.</p>
+          <p className="gallery-credit">Original AI concept imagery with supporting licensed details via <a href="https://www.pexels.com/" target="_blank" rel="noreferrer">Pexels</a>.</p>
         </section>
 
         <section className="bridal section-pad" id="bridal" aria-labelledby="bridal-title">
           <div className="bridal-inner">
             <div className="bridal-copy" data-reveal>
-              <SectionLabel number="06">The occasion edit</SectionLabel>
-              <h2 id="bridal-title">For the day,<br />and every frame <em>after.</em></h2>
-              <p>Bridal beauty, occasion hair and considered finishing envisioned as a single, coherent look.</p>
-              <button className="button button-dark" onClick={() => openBooking("Bridal artistry")}>Plan your look <Arrow /></button>
+              <SectionLabel number="06">The Indian bridal edit</SectionLabel>
+              <h2 id="bridal-title">For every ritual,<br />and every frame <em>after.</em></h2>
+              <p>Indian bridal makeup and hairstyles planned around your lehenga or sari, jewellery, dupatta and ceremony — from engagement to wedding day.</p>
+              <button className="button button-dark" onClick={() => openBooking("Bridal makeup")}>Plan your bridal look <Arrow /></button>
             </div>
             <figure className="bridal-image" data-reveal>
-              <img src="https://images.unsplash.com/photo-1758402372538-4cb30936db0c?auto=format&fit=crop&q=85&w=1800" alt="Rear view of a bride with a veil and jeweled hair detail" loading="lazy" />
-              <figcaption><a href="https://unsplash.com/photos/brides-back-with-veil-and-decorative-hairpiece-rpx3ZhboglA" target="_blank" rel="noreferrer">Photo: Michal Mikulec / Unsplash</a></figcaption>
+              <img src="/images/indian-bride-feature.webp" alt="Indian bride in ivory and deep red with finished bridal makeup, hair and draping" loading="lazy" />
+              <figcaption>Original AI concept image</figcaption>
             </figure>
-            <div className="bridal-word" aria-hidden="true">Occasion</div>
+            <div className="bridal-word" aria-hidden="true">Bridal</div>
           </div>
         </section>
 
@@ -469,9 +511,9 @@ export default function Home() {
           </div>
           <div className="testimonial-list">
             {[
-              ["Hair architecture", "“I felt listened to before a single recommendation was made — and the result still felt completely like me.”"],
-              ["Dimensional colour", "“The colour changed beautifully through the light, but never looked like it was trying too hard.”"],
-              ["Bridal artistry", "“Calm, considered and camera-ready without losing the person everyone already knew.”"],
+              ["Bridal makeup", "“The finish felt radiant in person and still looked beautifully natural in every photograph.”"],
+              ["Bridal hairstyle", "“The bun stayed secure through every ritual while the flowers and dupatta still felt effortless.”"],
+              ["Women’s haircut", "“The layers worked with my natural texture and felt easy to style at home.”"],
             ].map(([service, quote], index) => (
               <figure key={service} data-reveal>
                 <span>0{index + 1}</span>
@@ -484,9 +526,9 @@ export default function Home() {
 
         <section className="booking-cta" aria-labelledby="booking-cta-title">
           <div className="booking-cta-orbit" aria-hidden="true"><span>Consultation · Artistry · Ritual · </span></div>
-          <p className="micro-label">Your next chapter</p>
-          <h2 id="booking-cta-title">Let’s make it<br /><em>distinctly yours.</em></h2>
-          <button className="round-button" onClick={() => openBooking()}><span>Book your<br />appointment</span><Arrow /></button>
+          <p className="micro-label">Your bridal consultation</p>
+          <h2 id="booking-cta-title">Let’s create your<br /><em>complete look.</em></h2>
+          <button className="round-button" onClick={() => openBooking()}><span>Plan your<br />look</span><Arrow /></button>
         </section>
 
         <section className="visit section-pad" id="visit" aria-labelledby="visit-title">
@@ -505,12 +547,19 @@ export default function Home() {
             </div>
             <div>
               <span className="micro-label">Contact</span>
-              <button className="text-link" onClick={() => openBooking()}>Use demo enquiry <Arrow direction="right" /></button>
+              <div className="contact-options">
+                <button className="text-link" onClick={() => openBooking()}>Use demo enquiry <Arrow direction="right" /></button>
+                <div className="whatsapp-demo" id="whatsapp-demo" role="note" aria-labelledby="whatsapp-demo-title">
+                  <span className="whatsapp-demo-label" id="whatsapp-demo-title">WhatsApp · demo only</span>
+                  <span className="whatsapp-demo-number" aria-label="Demo WhatsApp number, 9 9 9 9 9 9 9 9 9">999999999</span>
+                  <span className="whatsapp-demo-status">Placeholder only · Not connected · No message will be sent</span>
+                </div>
+              </div>
             </div>
           </div>
           <div className="visit-note">
-            <span>Launch note</span>
-            <p>No address, phone number, WhatsApp, pricing or opening hours have been invented. Add verified business details before publication.</p>
+            <span>Demo note</span>
+            <p>This is a non-commercial project demo. The WhatsApp number 999999999 is a non-working placeholder; no real salon, appointments or services are offered.</p>
           </div>
         </section>
       </main>
@@ -519,17 +568,17 @@ export default function Home() {
         <div className="footer-inner">
           <div className="footer-top">
             <Logo inverse />
-            <p>The art of becoming.</p>
+            <p>Indian bridal beauty, thoughtfully imagined.</p>
             <button className="footer-arrow" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })} aria-label="Back to top">↑</button>
           </div>
           <div className="footer-links">
             <div><span>Explore</span><a href="#services">Services</a><a href="#about">About</a><a href="#work">Gallery</a></div>
             <div><span>Experience</span><a href="#experience">The ritual</a><button onClick={() => openBooking()}>Book appointment</button><a href="#visit">Visit</a></div>
-            <div><span>Credits</span><a href="https://www.pexels.com/" target="_blank" rel="noreferrer">Pexels ↗</a><a href="https://unsplash.com/" target="_blank" rel="noreferrer">Unsplash ↗</a></div>
+            <div><span>Imagery</span><span className="footer-ai-credit">Original AI concepts</span><a href="https://www.pexels.com/" target="_blank" rel="noreferrer">Pexels ↗</a><a href="https://unsplash.com/" target="_blank" rel="noreferrer">Unsplash ↗</a></div>
           </div>
           <div className="footer-disclaimer" role="note" aria-label="Demo website notice">
             <strong>Demo project · Non-commercial</strong>
-            <p>Demo website for project showcase only — not for commercial use. Aurelle is a fictional salon concept; no real services or bookings are offered.</p>
+            <p>Demo website for project showcase only — not for commercial use. Aurelle is a fictional women-only Indian bridal and hair concept; no real services or bookings are offered.</p>
           </div>
           <div className="footer-bottom">
             <span>© 2026 Aurelle concept</span>
@@ -541,8 +590,8 @@ export default function Home() {
 
       <nav className="mobile-book-bar" aria-label="Quick actions" inert={menuOpen || bookingOpen || undefined}>
         <a href="#services">Services</a>
-        <a href="#visit">Visit</a>
-        <button onClick={() => openBooking()}>Book <Arrow /></button>
+        <a href="#whatsapp-demo" aria-label="View the demo WhatsApp number; WhatsApp is not connected">WhatsApp</a>
+        <button onClick={() => openBooking()}>Plan <Arrow /></button>
       </nav>
 
       <BookingPanel key={`${bookingService}-${bookingOpen ? "open" : "closed"}`} open={bookingOpen} onClose={closeBooking} initialService={bookingService} />

@@ -8,17 +8,17 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("host") ?? "localhost:3000";
   const protocol = host.includes("localhost") ? "http" : "https";
   const origin = `${protocol}://${host}`;
-  const socialImage = "https://images.pexels.com/photos/18186525/pexels-photo-18186525.jpeg?auto=compress&cs=tinysrgb&w=1600";
+  const socialImage = `${origin}/images/indian-bride-feature.webp`;
 
   return {
     metadataBase: new URL(origin),
-    title: "Aurelle — The Art of Becoming | Luxury Salon Concept, New Delhi",
+    title: "Aurelle | Indian Bridal Makeup & Women’s Hair Concept, New Delhi",
     description:
-      "A fashion-led luxury salon concept for hair, colour, skin rituals, grooming and bridal artistry in New Delhi.",
+      "A fictional women-only New Delhi beauty concept showcasing Indian bridal makeup, bridal hairstyles, women’s haircuts and occasion styling.",
     alternates: { canonical: "/" },
     openGraph: {
-      title: "Aurelle — The Art of Becoming",
-      description: "Hair, skin and bridal artistry — considered as one complete expression.",
+      title: "Aurelle — Indian Bridal Makeup & Women’s Hair",
+      description: "Indian bridal makeup, bridal hairstyles and women’s haircuts — imagined as one complete look.",
       type: "website",
       locale: "en_IN",
       url: "/",
@@ -26,16 +26,16 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [
         {
           url: socialImage,
-          width: 1600,
-          height: 1162,
-          alt: "Hands creating a precise haircut for the Aurelle salon concept",
+          width: 1024,
+          height: 1536,
+          alt: "Indian bride wearing ivory and deep red with complete bridal makeup and hairstyling",
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Aurelle — The Art of Becoming",
-      description: "A luxury salon concept shaped around artistry, ritual and confidence.",
+      title: "Aurelle — Indian Bridal Makeup & Women’s Hair",
+      description: "A women-only Indian bridal makeup and hair concept for New Delhi.",
       images: [socialImage],
     },
     robots: { index: false, follow: false },
