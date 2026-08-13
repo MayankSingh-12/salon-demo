@@ -512,13 +512,26 @@ a:hover .arrow {
   height: min(68vh, 43rem);
   min-height: 34rem;
   overflow: hidden;
-  background: #3a2118;
+  background: #8c715b;
+}
+
+.hero-visual::before {
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero-image);
+  background-position: center;
+  background-size: cover;
+  content: "";
+  filter: blur(28px) saturate(0.55) brightness(0.55);
+  transform: scale(1.1);
 }
 
 .hero-visual img {
+  position: relative;
+  z-index: 1;
   height: 100%;
-  object-fit: cover;
-  object-position: 54% center;
+  object-fit: contain;
+  object-position: center;
   filter: saturate(0.78) contrast(1.05);
   animation: hero-breathe 14s ease-in-out infinite alternate;
 }
@@ -526,7 +539,8 @@ a:hover .arrow {
 .hero-visual-wash {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(21, 18, 15, 0.34), transparent 34%);
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(21, 18, 15, 0.28), transparent 32%, rgba(21, 18, 15, 0.08));
   pointer-events: none;
 }
 
