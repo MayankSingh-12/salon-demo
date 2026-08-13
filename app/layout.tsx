@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("host") ?? "localhost:3000";
   const protocol = host.includes("localhost") ? "http" : "https";
   const origin = `${protocol}://${host}`;
-  const socialImage = `${origin}/images/indian-bride-feature.webp`;
+  const socialImage = `${origin}/og.png`;
 
   return {
     metadataBase: new URL(origin),
@@ -26,9 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [
         {
           url: socialImage,
-          width: 1024,
-          height: 1536,
-          alt: "Indian bride wearing ivory and deep red with complete bridal makeup and hairstyling",
+          width: 1731,
+          height: 909,
+          alt: "Aurelle Indian bridal, hair and beauty editorial preview",
         },
       ],
     },
