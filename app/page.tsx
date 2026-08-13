@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, FormEvent, ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const signatureServices = [
@@ -289,7 +289,7 @@ export default function Home() {
               <div className="hero-actions"><button className="button button-light" onClick={() => openBooking()}>Book a consultation <Arrow /></button><a className="text-link text-link-light" href="#services">Explore services <Arrow direction="right" /></a></div>
               <small>A fictional women-only beauty concept created for modern Indian celebrations.</small>
             </div>
-            <div className="hero-visual" style={{ "--hero-image": "url('/images/indian-bride-feature.webp')" } as CSSProperties} aria-hidden="true"><img src="/images/indian-bride-feature.webp" alt="" fetchPriority="high" /><div className="hero-visual-wash" /></div>
+            <div className="hero-visual" aria-hidden="true"><img src="/images/aurelle-hero-indian-bride.webp" alt="" fetchPriority="high" /><div className="hero-visual-wash" /></div>
             <div className="hero-side-note"><span>Scroll to discover</span><i /></div>
             <div className="hero-index"><span>Concept</span><strong>01</strong></div>
           </div>

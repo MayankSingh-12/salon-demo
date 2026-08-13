@@ -515,23 +515,10 @@ a:hover .arrow {
   background: #8c715b;
 }
 
-.hero-visual::before {
-  position: absolute;
-  inset: 0;
-  background-image: var(--hero-image);
-  background-position: center;
-  background-size: cover;
-  content: "";
-  filter: blur(28px) saturate(0.55) brightness(0.55);
-  transform: scale(1.1);
-}
-
 .hero-visual img {
-  position: relative;
-  z-index: 1;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: 52% center;
   filter: saturate(0.78) contrast(1.05);
   animation: hero-breathe 14s ease-in-out infinite alternate;
 }
@@ -1957,6 +1944,10 @@ a:hover .arrow {
     min-height: 33rem;
   }
 
+  .hero-visual img {
+    object-position: 56% center;
+  }
+
   .hero-side-note {
     display: none;
   }
@@ -2177,6 +2168,10 @@ a:hover .arrow {
   .hero-visual {
     height: min(65svh, 34rem);
     min-height: 28rem;
+  }
+
+  .hero-visual img {
+    object-position: 60% center;
   }
 
   .hero-index {
