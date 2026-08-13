@@ -21,10 +21,10 @@ const services = [
     eyebrow: "Tone · Light · Depth",
     copy: "Colour designed in conversation with skin tone, hair history and the way light follows you through the day.",
     details: ["Global colour", "Highlights & balayage", "Root & gloss work"],
-    image: "https://images.pexels.com/photos/8468125/pexels-photo-8468125.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    alt: "Professional colourist applying colour with foils",
+    image: "https://images.pexels.com/photos/8467970/pexels-photo-8467970.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    alt: "Hair swatches and salon care products arranged for a colour consultation",
     credit: "Nataliya Vaitkevich / Pexels",
-    source: "https://www.pexels.com/photo/a-hairdresser-coloring-a-woman-s-hair-8468125/",
+    source: "https://www.pexels.com/photo/hair-products-laying-on-a-hair-8467970/",
   },
   {
     number: "03",
@@ -32,10 +32,10 @@ const services = [
     eyebrow: "Restore · Refine · Glow",
     copy: "Unhurried, skin-conscious care with a considered consultation before every ritual.",
     details: ["Face rituals", "Body care", "Essential grooming"],
-    image: "https://images.pexels.com/photos/7789655/pexels-photo-7789655.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    alt: "Client receiving a professional facial treatment",
-    credit: "Ivan Babydov / Pexels",
-    source: "https://www.pexels.com/photo/woman-getting-a-facial-treatment-7789655/",
+    image: "https://images.pexels.com/photos/19666193/pexels-photo-19666193.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    alt: "Hands pouring skincare oil during a warm-toned ritual",
+    credit: "Jonathan Borba / Pexels",
+    source: "https://www.pexels.com/photo/putting-skincare-oil-on-hands-19666193/",
   },
   {
     number: "04",
@@ -43,37 +43,37 @@ const services = [
     eyebrow: "Beauty · Hair · Draping",
     copy: "A complete look that reads beautifully in person, in motion and in every frame that lasts.",
     details: ["Bridal makeup", "Occasion hair", "Draping & finishing"],
-    image: "https://images.pexels.com/photos/10410840/pexels-photo-10410840.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    alt: "South Asian bride with finished hair and makeup",
-    credit: "Pixel Group / Pexels",
-    source: "https://www.pexels.com/photo/portrait-of-bride-10410840/",
+    image: "https://images.pexels.com/photos/16440255/pexels-photo-16440255.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    alt: "Rear view of a bridal bun finished with a delicate floral comb",
+    credit: "Filipp Romanovski / Pexels",
+    source: "https://www.pexels.com/photo/thin-flowers-in-woman-hair-16440255/",
   },
 ];
 
 const gallery = [
   {
-    src: "https://images.pexels.com/photos/8467970/pexels-photo-8467970.jpeg?auto=compress&cs=tinysrgb&w=1400",
-    alt: "Hair colour being applied with care",
+    src: "https://images.pexels.com/photos/8558434/pexels-photo-8558434.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    alt: "Makeup brushes and cosmetic details arranged on dark slate",
     className: "gallery-portrait",
   },
   {
     src: "https://images.pexels.com/photos/3992874/pexels-photo-3992874.jpeg?auto=compress&cs=tinysrgb&w=1400",
-    alt: "Makeup artist refining a client's look",
+    alt: "Professional salon tools arranged at a workstation",
     className: "gallery-landscape",
   },
   {
-    src: "https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=1400",
-    alt: "Stylist shaping glossy hair",
+    src: "https://images.pexels.com/photos/7019459/pexels-photo-7019459.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    alt: "Hands applying essential oil during a skincare ritual",
     className: "gallery-portrait",
   },
   {
-    src: "https://images.pexels.com/photos/5069432/pexels-photo-5069432.jpeg?auto=compress&cs=tinysrgb&w=1400",
-    alt: "Detailed nail artistry",
+    src: "https://images.pexels.com/photos/16440255/pexels-photo-16440255.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    alt: "Bridal hair detail with a pearl and floral comb",
     className: "gallery-portrait",
   },
   {
-    src: "https://images.pexels.com/photos/7755660/pexels-photo-7755660.jpeg?auto=compress&cs=tinysrgb&w=1400",
-    alt: "Contemporary salon styling moment",
+    src: "https://images.pexels.com/photos/7256160/pexels-photo-7256160.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    alt: "Neutral-toned makeup brushes, compact and sponges",
     className: "gallery-landscape",
   },
 ];
@@ -454,8 +454,8 @@ export default function Home() {
               <button className="button button-dark" onClick={() => openBooking("Bridal artistry")}>Plan your look <Arrow /></button>
             </div>
             <figure className="bridal-image" data-reveal>
-              <img src="https://images.pexels.com/photos/10410840/pexels-photo-10410840.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="South Asian bride in soft pink with detailed makeup and hair" loading="lazy" />
-              <figcaption><a href="https://www.pexels.com/photo/portrait-of-bride-10410840/" target="_blank" rel="noreferrer">Photo: Pixel Group / Pexels</a></figcaption>
+              <img src="https://images.unsplash.com/photo-1758402372538-4cb30936db0c?auto=format&fit=crop&q=85&w=1800" alt="Rear view of a bride with a veil and jeweled hair detail" loading="lazy" />
+              <figcaption><a href="https://unsplash.com/photos/brides-back-with-veil-and-decorative-hairpiece-rpx3ZhboglA" target="_blank" rel="noreferrer">Photo: Michal Mikulec / Unsplash</a></figcaption>
             </figure>
             <div className="bridal-word" aria-hidden="true">Occasion</div>
           </div>
@@ -527,9 +527,13 @@ export default function Home() {
             <div><span>Experience</span><a href="#experience">The ritual</a><button onClick={() => openBooking()}>Book appointment</button><a href="#visit">Visit</a></div>
             <div><span>Credits</span><a href="https://www.pexels.com/" target="_blank" rel="noreferrer">Pexels ↗</a><a href="https://unsplash.com/" target="_blank" rel="noreferrer">Unsplash ↗</a></div>
           </div>
+          <div className="footer-disclaimer" role="note" aria-label="Demo website notice">
+            <strong>Demo project · Non-commercial</strong>
+            <p>Demo website for project showcase only — not for commercial use. Aurelle is a fictional salon concept; no real services or bookings are offered.</p>
+          </div>
           <div className="footer-bottom">
             <span>© 2026 Aurelle concept</span>
-            <span>Fictional salon demo · No real appointments are made</span>
+            <span>Portfolio demonstration · No real appointments</span>
             <span>Designed with restraint</span>
           </div>
         </div>

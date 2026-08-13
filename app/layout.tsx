@@ -8,6 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("host") ?? "localhost:3000";
   const protocol = host.includes("localhost") ? "http" : "https";
   const origin = `${protocol}://${host}`;
+  const socialImage = "https://images.pexels.com/photos/18186525/pexels-photo-18186525.jpeg?auto=compress&cs=tinysrgb&w=1600";
 
   return {
     metadataBase: new URL(origin),
@@ -24,10 +25,10 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Aurelle",
       images: [
         {
-          url: `${origin}/og.png`,
-          width: 1200,
-          height: 630,
-          alt: "Aurelle — The art of becoming",
+          url: socialImage,
+          width: 1600,
+          height: 1162,
+          alt: "Hands creating a precise haircut for the Aurelle salon concept",
         },
       ],
     },
@@ -35,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: "Aurelle — The Art of Becoming",
       description: "A luxury salon concept shaped around artistry, ritual and confidence.",
-      images: [`${origin}/og.png`],
+      images: [socialImage],
     },
     robots: { index: false, follow: false },
   };

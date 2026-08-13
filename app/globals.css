@@ -1396,6 +1396,32 @@ a:hover .arrow {
   border-color: var(--red);
 }
 
+.footer-disclaimer {
+  display: grid;
+  grid-template-columns: 3fr 9fr;
+  gap: var(--grid-gap);
+  margin-bottom: 1.5rem;
+  padding: 1.35rem 0;
+  border-top: 1px solid rgba(242, 238, 229, 0.28);
+  border-bottom: 1px solid rgba(242, 238, 229, 0.28);
+}
+
+.footer-disclaimer strong {
+  color: #e37a68;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.footer-disclaimer p {
+  max-width: 54rem;
+  font-family: var(--serif);
+  font-size: clamp(1.08rem, 1.55vw, 1.4rem);
+  line-height: 1.4;
+}
+
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -2086,6 +2112,11 @@ a:hover .arrow {
   .footer-bottom {
     flex-direction: column;
     line-height: 1.7;
+  }
+
+  .footer-disclaimer {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
   }
 
   .booking-panel {
