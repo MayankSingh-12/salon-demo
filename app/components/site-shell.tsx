@@ -293,7 +293,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </div>
             <div>
               <span>Imagery</span>
-              <span className="footer-ai-credit">Original AI concepts</span>
+              <span className="footer-ai-credit">Aurelle portfolio concept</span>
               <span className="footer-ai-credit">Project presentation only</span>
             </div>
           </div>

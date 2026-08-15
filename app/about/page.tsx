@@ -14,7 +14,7 @@ export default function AboutPage() {
     <>
       <section className="experience" aria-labelledby="experience-title">
         <div className="experience-inner">
-          <div className="experience-image"><img src="/images/aurelle-salon-interior-new-delhi.webp" alt="Warm premium Indian women's salon interior with styling mirrors" loading="lazy" /><span className="photo-credit">Original AI concept image</span></div>
+          <div className="experience-image"><img src="/images/aurelle-salon-interior-new-delhi.webp" alt="Warm premium Indian women's salon interior with styling mirrors" loading="lazy" /></div>
           <div className="experience-card" data-reveal><SectionLabel number="01">The studio</SectionLabel><h1 id="experience-title">A calm space for beauty<br /><em>that still feels like you.</em></h1><p>Aurelle is a New Delhi bridal and hair concept shaped around unhurried consultations, considered finishing, and the rhythm of Indian celebrations.</p><dl className="about-notes"><div><dt>Focus</dt><dd>Bridal & hair</dd></div><div><dt>Approach</dt><dd>Personal consultation</dd></div><div><dt>Setting</dt><dd>New Delhi concept</dd></div></dl></div>
         </div>
       </section>

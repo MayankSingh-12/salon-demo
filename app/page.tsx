@@ -31,24 +31,6 @@ const keyServices = [
   },
 ];
 
-const bridalSteps = [
-  {
-    number: "01",
-    title: "Consult",
-    copy: "Mood, outfit, jewellery and finish direction.",
-  },
-  {
-    number: "02",
-    title: "Trial",
-    copy: "Refine makeup tones, hair shape and drape.",
-  },
-  {
-    number: "03",
-    title: "Wedding day",
-    copy: "Calm execution with a polished final finish.",
-  },
-];
-
 const trustPoints = [
   {
     title: "Women-only comfort",
@@ -129,7 +111,7 @@ export default function Home() {
 
       <section className="home-trust section-pad" aria-labelledby="home-trust-title">
         <div className="process-heading">
-          <SectionLabel number="02">Why Aurelle</SectionLabel>
+          <SectionLabel number="02">The Aurelle Experience</SectionLabel>
           <h2 id="home-trust-title" data-reveal>Quiet luxury,<br /><em>beautifully done.</em></h2>
           <p>Three things we never compromise on.</p>
         </div>
