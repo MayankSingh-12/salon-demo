@@ -119,6 +119,17 @@ export function SiteShell({ children }: { children: ReactNode }) {
     }, []);
 
     useEffect(() => {
+        const revealObserver = new IntersectionObserver(
+            (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")),
+            { threshold: 0.1 },
+        );
+
+        document.querySelectorAll("[data-reveal]").forEach((element) => revealObserver.observe(element));
+
+        return () => revealObserver.disconnect();
+    }, [location.pathname]);
+
+    useEffect(() => {
         setMenuOpen(false);
         window.scrollTo({ top: 0, behavior: "auto" });
     }, [location.pathname]);
