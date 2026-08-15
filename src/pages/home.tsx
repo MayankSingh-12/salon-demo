@@ -1,20 +1,22 @@
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import { BeforeAfterSlider, type Transformation } from "../components/before-after";
-import { Arrow, SectionLabel, useBooking } from "../components/site-shell";
+import { useBooking } from "../components/booking-context";
+import { MapPanel } from "../components/location";
+import { Arrow, SectionLabel } from "../components/site-shell";
 import { primaryLocation } from "../content/site";
 import "../styles/home.css";
 
 const discovery = [
-    { title: "Hair", copy: "Cuts, colour and rituals that work with your texture, rhythm and personal style.", cta: "Discover Hair", to: "/services#hair", image: "images/womens-haircut.webp", alt: "Layered haircut with soft movement on dark hair" },
+    { title: "Hair", copy: "Cuts, colour and rituals that work with your texture, rhythm and personal style.", cta: "Discover Hair", to: "/services#hair", image: "images/womens-haircut.webp", srcSet: "images/womens-haircut-480.webp 480w, images/womens-haircut-768.webp 768w, images/womens-haircut.webp 1448w", alt: "Layered haircut with soft movement on dark hair" },
     { title: "Beauty", copy: "Skin preparation, makeup and considered finishing for every kind of occasion.", cta: "Explore Beauty", to: "/services#beauty", image: "images/aurelle-indian-occasion-makeup.webp", alt: "Elegant occasion makeup with a refined natural finish" },
     { title: "Bridal", copy: "A complete, calm and highly personal beauty direction for every wedding moment.", cta: "Explore Bridal", to: "/bridal", image: "images/indian-bride-feature.webp", alt: "Indian bride in an editorial portrait with finished makeup and hair" },
 ];
 
 const signatureServices = [
     { number: "01", title: "Precision Haircut", copy: "Shape, balance and movement designed around you.", service: "Precision Haircut" },
-    { number: "02", title: "Dimensional Colour", copy: "Multi-tonal colour with depth, light and natural shine.", service: "Dimensional Colour" },
-    { number: "03", title: "Hair Ritual", copy: "Restorative care chosen for your hair and scalp needs.", service: "Hair Ritual" },
+    { number: "02", title: "Dimensional Colour", copy: "Multi-tonal colour with depth, light and natural shine.", service: "Hair Colour" },
+    { number: "03", title: "Hair Ritual", copy: "Restorative care chosen for your hair and scalp needs.", service: "Hair Spa" },
     { number: "04", title: "Occasion Makeup", copy: "Refined artistry that still feels unmistakably like you.", service: "Occasion Makeup" },
     { number: "05", title: "Bridal Makeup", copy: "Personalised beauty direction with a camera-ready finish.", service: "Bridal Makeup" },
     { number: "06", title: "Bridal Hair & Draping", copy: "A considered silhouette, secure styling and final details.", service: "Bridal Hair" },
@@ -28,24 +30,32 @@ const experiencePoints = [
 
 const transformations: Transformation[] = [
     {
-        title: "Dimensional brunette", eyebrow: "Hair colour", description: "Depth through the base, quiet light through the lengths, and a polished tonal finish.",
-        before: { src: "images/womens-haircut.webp", alt: "Dark hair before a dimensional colour service" },
-        after: { src: "images/aurelle-dimensional-hair-colour.webp", alt: "Glossy dimensional brunette colour after the service" },
+        title: "Dimensional brunette",
+        eyebrow: "Dimensional colour",
+        description: "A richer base, quiet warmth through the lengths and a polished tonal finish.",
+        before: { src: "images/womens-haircut.webp", srcSet: "images/womens-haircut-480.webp 480w, images/womens-haircut-768.webp 768w, images/womens-haircut.webp 1448w", alt: "Long dark hair at the start of a dimensional colour appointment", label: "Before", position: "center 42%" },
+        after: { src: "images/aurelle-dimensional-hair-colour.webp", srcSet: "images/aurelle-dimensional-hair-colour-480.webp 480w, images/aurelle-dimensional-hair-colour-768.webp 768w, images/aurelle-dimensional-hair-colour.webp 1536w", alt: "Long dark hair with a warmer dimensional colour direction", label: "After" },
     },
     {
-        title: "Soft-lit balayage", eyebrow: "Balayage", description: "Hand-painted brightness placed to frame the face and grow out beautifully.",
-        before: { src: "images/womens-hair-colour.webp", alt: "Long dark hair before balayage" },
-        after: { src: "images/aurelle-dimensional-hair-colour.webp", alt: "Multi-tonal balayage with soft ribbons of colour" },
+        title: "Soft-lit balayage",
+        eyebrow: "Balayage",
+        description: "Hand-painted brightness set through the mid-lengths for a gentle, lived-in grow-out.",
+        before: { src: "images/womens-haircut.webp", srcSet: "images/womens-haircut-480.webp 480w, images/womens-haircut-768.webp 768w, images/womens-haircut.webp 1448w", alt: "Long dark hair before a soft balayage direction", label: "Before", position: "center 42%" },
+        after: { src: "images/aurelle-dimensional-hair-colour.webp", srcSet: "images/aurelle-dimensional-hair-colour-480.webp 480w, images/aurelle-dimensional-hair-colour-768.webp 768w, images/aurelle-dimensional-hair-colour.webp 1536w", alt: "Long dark hair with softly lit warm dimension", label: "After" },
     },
     {
-        title: "Movement restored", eyebrow: "Haircut", description: "A precise shape with soft layers that brings ease and movement back to the hair.",
-        before: { src: "images/womens-hair-colour.webp", alt: "Long hair before a precision haircut" },
-        after: { src: "images/womens-haircut.webp", alt: "Layered haircut after shaping and styling" },
+        title: "Shape with movement",
+        eyebrow: "Haircut",
+        description: "A considered line and soft internal layers, shaped for easy movement after the chair.",
+        before: { src: "images/womens-haircut.webp", srcSet: "images/womens-haircut-480.webp 480w, images/womens-haircut-768.webp 768w, images/womens-haircut.webp 1448w", alt: "Long dark hair before a shaping appointment", label: "Before", position: "center 42%" },
+        after: { src: "images/womens-hair-colour.webp", alt: "Finished long hair with soft movement and shine", label: "After" },
     },
     {
-        title: "Gloss and repair", eyebrow: "Hair treatment", description: "Targeted repair and hydration for smoother texture, resilience and reflected shine.",
-        before: { src: "images/aurelle-womens-hair-spa.webp", alt: "Hair during a restorative salon treatment" },
-        after: { src: "images/womens-hair-colour.webp", alt: "Smooth glossy hair after a restorative treatment" },
+        title: "Gloss and repair",
+        eyebrow: "Hair repair",
+        description: "A restorative ritual designed to leave hair feeling softer, smoother and better supported.",
+        before: { src: "images/aurelle-womens-hair-spa.webp", alt: "Hair receiving a restorative wash-basin treatment", label: "Before" },
+        after: { src: "images/womens-hair-colour.webp", alt: "Glossy, softly styled hair in the salon chair", label: "After" },
     },
 ];
 
@@ -55,23 +65,63 @@ const work = [
     { src: "images/indian-bridal-hair.webp", alt: "Indian bridal hair finished with jasmine", title: "Hair & gajra", type: "Bridal", className: "home-work-tall" },
     { src: "images/aurelle-indian-occasion-makeup.webp", alt: "Refined occasion makeup", title: "Evening finish", type: "Occasion", className: "home-work-square" },
     { src: "images/aurelle-salon-interior-new-delhi.webp", alt: "Warm premium salon interior", title: "Inside Aurelle", type: "Studio", className: "home-work-wide" },
+    { src: "images/aurelle-womens-hair-spa.webp", alt: "Calming hair ritual at an Aurelle styling station", title: "Hair ritual", type: "Treatment", className: "home-work-tall" },
 ];
 
 const reels = [
     { title: "The colour reveal", type: "Hair transformation", image: "images/aurelle-dimensional-hair-colour.webp", position: "center" },
-    { title: "A bridal morning", type: "Bridal", image: "images/indian-bride-feature.webp", position: "center top" },
+    { title: "A bridal morning", type: "Bridal transformation", image: "images/indian-bride-feature.webp", position: "center top" },
     { title: "Soft occasion glam", type: "Makeup", image: "images/aurelle-indian-occasion-makeup.webp", position: "center" },
     { title: "A quiet studio day", type: "Salon ambience", image: "images/aurelle-salon-interior-new-delhi.webp", position: "center" },
 ];
 
+function ReelPreview({ reel, index }: { reel: (typeof reels)[number]; index: number }) {
+    const [playing, setPlaying] = useState(false);
+
+    return (
+        <article className={`reel-card${playing ? " is-playing" : ""}`} data-reveal>
+            <img src={reel.image} alt={`${reel.title} demo social-content preview`} loading="lazy" decoding="async" sizes="(max-width: 430px) 100vw, (max-width: 760px) 50vw, 25vw" style={{ objectPosition: reel.position }} />
+            <span className="reel-index">0{index + 1}</span>
+            <button className="reel-play" type="button" onClick={() => setPlaying((value) => !value)} aria-pressed={playing} aria-label={`${playing ? "Pause" : "Play"} ${reel.title} demo preview`}>
+                {playing ? "Pause" : "Play"}
+            </button>
+            <div>
+                <span>{reel.type}</span>
+                <h3>{reel.title}</h3>
+                <p className="reel-status" aria-live="polite">{playing ? "Looping demo preview" : "Social content demo"}</p>
+            </div>
+        </article>
+    );
+}
+
 export default function HomePage() {
     const { openBooking } = useBooking();
     const [transformationIndex, setTransformationIndex] = useState(0);
+    const transformationTabsRef = useRef<Array<HTMLButtonElement | null>>([]);
+
+    const selectTransformation = (index: number, focus = false) => {
+        setTransformationIndex(index);
+        if (focus) window.requestAnimationFrame(() => transformationTabsRef.current[index]?.focus());
+    };
+
+    const handleTransformationKeyDown = (index: number, event: KeyboardEvent<HTMLButtonElement>) => {
+        const lastIndex = transformations.length - 1;
+        let nextIndex: number | null = null;
+
+        if (event.key === "ArrowRight") nextIndex = index === lastIndex ? 0 : index + 1;
+        if (event.key === "ArrowLeft") nextIndex = index === 0 ? lastIndex : index - 1;
+        if (event.key === "Home") nextIndex = 0;
+        if (event.key === "End") nextIndex = lastIndex;
+        if (nextIndex === null) return;
+
+        event.preventDefault();
+        selectTransformation(nextIndex, true);
+    };
 
     return (
         <>
             <section className="hero" id="top" aria-labelledby="hero-title">
-                <div className="hero-visual" aria-hidden="true"><img src="images/aurelle-hero-indian-bride.webp" alt="" fetchPriority="high" /><div className="hero-visual-wash" /></div>
+                <div className="hero-visual" aria-hidden="true"><img src="images/aurelle-dimensional-hair-colour.webp" srcSet="images/aurelle-dimensional-hair-colour-480.webp 480w, images/aurelle-dimensional-hair-colour-768.webp 768w, images/aurelle-dimensional-hair-colour.webp 1536w" alt="" fetchPriority="high" sizes="100vw" /><div className="hero-visual-wash" /></div>
                 <div className="hero-inner">
                     <div className="hero-copy">
                         <div className="hero-kicker"><span /> New Delhi {"\u00B7"} Hair {"\u00B7"} Beauty {"\u00B7"} Bridal</div>
@@ -96,7 +146,7 @@ export default function HomePage() {
                     {discovery.map((item, index) => (
                         <article className="discovery-card" key={item.title} data-reveal>
                             <Link to={item.to} aria-label={`${item.cta}: ${item.title}`}>
-                                <div className="discovery-image"><img src={item.image} alt={item.alt} loading={index === 0 ? "eager" : "lazy"} decoding="async" sizes="(max-width: 760px) 100vw, 33vw" /></div>
+                                <div className="discovery-image"><img src={item.image} srcSet={item.srcSet} alt={item.alt} loading={index === 0 ? "eager" : "lazy"} decoding="async" sizes="(max-width: 760px) 100vw, 33vw" /></div>
                                 <div className="discovery-copy"><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.copy}</p><span className="text-link">{item.cta} <Arrow direction="right" /></span></div>
                             </Link>
                         </article>
@@ -127,7 +177,7 @@ export default function HomePage() {
             <section className="home-experience section-pad" aria-labelledby="experience-title">
                 <div className="home-experience-layout">
                     <figure className="home-experience-image" data-reveal>
-                        <img src="images/aurelle-salon-interior-new-delhi.webp" alt="Warm Aurelle salon interior with arched mirrors and calm styling stations" loading="lazy" decoding="async" sizes="(max-width: 900px) 100vw, 52vw" />
+                        <img src="images/aurelle-salon-interior-new-delhi.webp" srcSet="images/aurelle-salon-interior-new-delhi-480.webp 480w, images/aurelle-salon-interior-new-delhi-768.webp 768w, images/aurelle-salon-interior-new-delhi.webp 1536w" alt="Warm Aurelle salon interior with arched mirrors and calm styling stations" loading="lazy" decoding="async" sizes="(max-width: 900px) 100vw, 52vw" />
                         <figcaption>South Delhi studio concept</figcaption>
                     </figure>
                     <div className="home-experience-copy">
@@ -145,12 +195,18 @@ export default function HomePage() {
                 <div className="transformations-heading">
                     <SectionLabel number="04">Transformations</SectionLabel>
                     <h2 id="transformations-title" data-reveal>The change is visible.<br /><em>The feeling is personal.</em></h2>
-                    <p>Drag the line to explore a selection of hair transformations.</p>
+                    <p>Drag the divider to compare two separate salon frames.</p>
                 </div>
+                <p className="transformation-disclosure">Representative demo using separate salon images—not a record of an individual client result.</p>
                 <div className="transformation-tabs" role="tablist" aria-label="Choose a transformation">
-                    {transformations.map((item, index) => <button key={item.eyebrow} role="tab" aria-selected={transformationIndex === index} className={transformationIndex === index ? "is-active" : ""} onClick={() => setTransformationIndex(index)}>{item.eyebrow}</button>)}
+                    {transformations.map((item, index) => {
+                        const isActive = transformationIndex === index;
+                        return <button key={item.eyebrow} ref={(element) => { transformationTabsRef.current[index] = element; }} id={`transformation-tab-${index}`} type="button" role="tab" aria-selected={isActive} aria-controls={`transformation-panel-${index}`} tabIndex={isActive ? 0 : -1} className={isActive ? "is-active" : undefined} onClick={() => selectTransformation(index)} onKeyDown={(event) => handleTransformationKeyDown(index, event)}>{item.eyebrow}</button>;
+                    })}
                 </div>
-                <BeforeAfterSlider key={transformations[transformationIndex].eyebrow} transformation={transformations[transformationIndex]} />
+                <div className="transformation-panels">
+                    {transformations.map((item, index) => <div key={item.eyebrow} id={`transformation-panel-${index}`} role="tabpanel" aria-labelledby={`transformation-tab-${index}`} hidden={transformationIndex !== index}>{transformationIndex === index && <BeforeAfterSlider key={item.eyebrow} transformation={item} />}</div>)}
+                </div>
             </section>
 
             <section className="home-bridal-edit section-pad" aria-labelledby="bridal-edit-title">
@@ -162,7 +218,7 @@ export default function HomePage() {
                         <ul aria-label="Bridal services"><li>Bridal Makeup</li><li>Bridal Hair</li><li>Draping</li><li>Trials</li></ul>
                         <Link className="button button-dark" to="/bridal">Explore Bridal <Arrow /></Link>
                     </div>
-                    <figure className="bridal-edit-image" data-reveal><img src="images/indian-bride-feature.webp" alt="Indian bride in ivory and deep red in a refined editorial portrait" loading="lazy" decoding="async" sizes="(max-width: 900px) 100vw, 55vw" /></figure>
+                    <figure className="bridal-edit-image" data-reveal><img src="images/indian-bride-feature.webp" srcSet="images/indian-bride-feature-480.webp 480w, images/indian-bride-feature-768.webp 768w, images/indian-bride-feature.webp 1024w" alt="Indian bride in ivory and deep red in a refined editorial portrait" loading="lazy" decoding="async" sizes="(max-width: 900px) 100vw, 55vw" /></figure>
                 </div>
             </section>
 
@@ -177,22 +233,16 @@ export default function HomePage() {
                 </div>
             </section>
 
-            <section className="home-reels section-pad" aria-labelledby="reels-title">
+            <section className="home-reels section-pad" id="social-edit" aria-labelledby="reels-title">
                 <div className="reels-heading">
                     <SectionLabel number="07">Follow The Edit</SectionLabel>
                     <h2 id="reels-title" data-reveal>In motion,<br /><em>behind the finish.</em></h2>
-                    <p>Short-form demo content designed to become the studio&apos;s living editorial diary.</p>
+                    <p>Short-form demo content designed to become the studio&apos;s living editorial diary—without pretending to be a live social feed.</p>
                 </div>
                 <div className="reel-list">
-                    {reels.map((reel, index) => (
-                        <a className="reel-card" href="https://www.instagram.com/" target="_blank" rel="noreferrer" key={reel.title} aria-label={`Open Instagram: ${reel.title}`} data-reveal>
-                            <img src={reel.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: reel.position }} />
-                            <span className="reel-index">0{index + 1}</span><span className="reel-play" aria-hidden="true">Play</span>
-                            <div><span>{reel.type}</span><h3>{reel.title}</h3></div>
-                        </a>
-                    ))}
+                    {reels.map((reel, index) => <ReelPreview key={reel.title} reel={reel} index={index} />)}
                 </div>
-                <a className="button button-dark" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Follow @aurellebeauty <Arrow /></a>
+                <Link className="button button-dark" to="/gallery">View the complete portfolio <Arrow /></Link>
             </section>
 
             <section className="home-visit section-pad" aria-labelledby="visit-title">
@@ -201,18 +251,14 @@ export default function HomePage() {
                         <SectionLabel number="08">Visit Aurelle</SectionLabel>
                         <h2 id="visit-title" data-reveal>A calm space,<br /><em>made for your time.</em></h2>
                         <dl>
-                            <div><dt>Salon address</dt><dd>{primaryLocation.address.join(", ")}<br /><small>Exact studio details shared with confirmed appointments.</small></dd></div>
+                            <div><dt>Salon address</dt><dd>{primaryLocation.address.join(", ")}<br /><small>Fictional studio area for this portfolio demo.</small></dd></div>
                             <div><dt>Opening hours</dt><dd>Tuesday — Sunday<br />10:00 AM — 7:30 PM</dd></div>
                             <div><dt>Phone</dt><dd><a href={primaryLocation.phoneHref}>{primaryLocation.phoneDisplay}</a></dd></div>
                             <div><dt>WhatsApp</dt><dd><a href={primaryLocation.whatsappHref} target="_blank" rel="noreferrer">Start a conversation</a></dd></div>
                         </dl>
                         <div className="visit-actions"><a className="button button-dark" href={primaryLocation.directionsUrl} target="_blank" rel="noreferrer">Get directions <Arrow /></a><button className="text-link" onClick={() => openBooking()}>Book appointment <Arrow direction="right" /></button></div>
                     </div>
-                    <div className="visit-map" role="img" aria-label="Stylised map showing the Aurelle concept in South Delhi">
-                        <span className="visit-map-area">South Delhi</span><span className="visit-map-road visit-map-road-one" /><span className="visit-map-road visit-map-road-two" /><span className="visit-map-road visit-map-road-three" />
-                        <span className="visit-map-pin"><i>A</i><b>Aurelle</b></span>
-                        <Link to="/visit-us">Plan your visit <Arrow /></Link>
-                    </div>
+                    <MapPanel location={primaryLocation} className="home-map-panel" />
                 </div>
             </section>
 

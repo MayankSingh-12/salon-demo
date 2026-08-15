@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { AppointmentForm } from "../components/appointment-form";
-import { Arrow, SectionLabel, useBooking } from "../components/site-shell";
+import { useBooking } from "../components/booking-context";
+import { Arrow, SectionLabel } from "../components/site-shell";
 
 const bridalMenu = [
     { number: "01", title: "The Bride", bookingService: "Bridal Makeup", copy: "Bridal makeup shaped around your features, outfit and the finish you want to remember." },
@@ -32,7 +33,7 @@ export default function BridalPage() {
     const { openBooking } = useBooking();
     return (
         <>
-            <section className="bridal-page-hero" aria-labelledby="bridal-title"><div className="bridal-page-hero-image" aria-hidden="true"><img src="images/aurelle-hero-indian-bride.webp" alt="" fetchPriority="high" /><span /></div><div className="bridal-page-hero-inner"><div><SectionLabel number="01">The Bridal Edit</SectionLabel><h1 id="bridal-title">A look for every ritual.<br /><em>A finish for every frame.</em></h1><p>Personal bridal makeup, hair and draping—planned with calm, shaped around you and finished with detail-led artistry.</p><div className="bridal-hero-actions"><Link className="button button-light" to="/bridal#bridal-enquiry">Plan your bridal look <Arrow /></Link><button className="text-link text-link-light" onClick={() => openBooking("Bridal Makeup")}>Book appointment <Arrow direction="right" /></button></div></div></div></section>
+            <section className="bridal-page-hero" aria-labelledby="bridal-title"><div className="bridal-page-hero-image" aria-hidden="true"><img src="images/aurelle-hero-indian-bride.webp" srcSet="images/aurelle-hero-indian-bride-480.webp 480w, images/aurelle-hero-indian-bride-768.webp 768w, images/aurelle-hero-indian-bride.webp 1536w" alt="" fetchPriority="high" sizes="100vw" /><span /></div><div className="bridal-page-hero-inner"><div><SectionLabel number="01">The Bridal Edit</SectionLabel><h1 id="bridal-title">A look for every ritual.<br /><em>A finish for every frame.</em></h1><p>Personal bridal makeup, hair and draping—planned with calm, shaped around you and finished with detail-led artistry.</p><div className="bridal-hero-actions"><Link className="button button-light" to="/bridal#bridal-enquiry">Plan your bridal look <Arrow /></Link><button className="text-link text-link-light" onClick={() => openBooking("Bridal Makeup")}>Book appointment <Arrow direction="right" /></button></div></div></div></section>
 
             <section className="bridal-introduction section-pad" aria-labelledby="bridal-intro-title"><div><SectionLabel number="02">A personal bridal direction</SectionLabel><h2 id="bridal-intro-title">The details matter.<br /><em>So does how they feel.</em></h2><p>Your bridal look should feel resolved but never imposed. We begin with your face, features, outfits and the rhythm of your wedding, then shape every detail around that.</p></div><figure><img src="images/indian-bridal-details.webp" alt="Jewellery, jasmine and mehndi hands arranged for an Indian bridal look" loading="lazy" decoding="async" /></figure></section>
 

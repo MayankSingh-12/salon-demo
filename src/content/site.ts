@@ -9,6 +9,7 @@ export type SalonLocation = {
     email: string;
     hours: { days: string; time: string }[];
     directionsUrl: string;
+    mapEmbedUrl: string;
 };
 
 export const locations: SalonLocation[] = [
@@ -26,6 +27,7 @@ export const locations: SalonLocation[] = [
             { days: "Monday", time: "Closed" },
         ],
         directionsUrl: "https://www.google.com/maps/search/?api=1&query=South+Delhi%2C+New+Delhi",
+        mapEmbedUrl: "https://www.google.com/maps?q=South+Delhi%2C+New+Delhi&z=13&output=embed",
     },
 ];
 

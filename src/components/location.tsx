@@ -15,5 +15,20 @@ export function LocationCard({ location, action = true }: { location: SalonLocat
 }
 
 export function MapPanel({ location, className = "" }: { location: SalonLocation; className?: string }) {
-    return <div className={`map-panel ${className}`} role="img" aria-label={`Stylised map for ${location.name}`}><span className="map-panel-area">South Delhi</span><span className="map-panel-road map-panel-road-one" /><span className="map-panel-road map-panel-road-two" /><span className="map-panel-road map-panel-road-three" /><span className="map-panel-pin"><i>A</i><b>Aurelle</b></span><a href={location.directionsUrl} target="_blank" rel="noreferrer">Get directions <Arrow /></a></div>;
+    return (
+        <div className={`map-panel ${className}`}>
+            <iframe
+                className="map-panel-embed"
+                title={`Interactive map of the ${location.address.join(", ")} concept studio area`}
+                src={location.mapEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+            />
+            <div className="map-panel-wash" aria-hidden="true" />
+            <span className="map-panel-area" aria-hidden="true">South Delhi</span>
+            <span className="map-panel-pin" aria-hidden="true"><i><span>A</span></i><b>Aurelle</b></span>
+            <span className="map-panel-note">Concept studio area</span>
+            <a href={location.directionsUrl} target="_blank" rel="noreferrer">Get directions <Arrow /></a>
+        </div>
+    );
 }

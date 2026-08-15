@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { bookingServices, bridalServices } from "../content/services";
 import { primaryLocation } from "../content/site";
 
@@ -16,7 +16,12 @@ const functions = ["Engagement", "Mehendi", "Haldi", "Wedding", "Cocktail", "Rec
 export function AppointmentForm({ initialService = "", mode = "appointment", onComplete, compact = false }: AppointmentFormProps) {
     const [sent, setSent] = useState(false);
     const [service, setService] = useState(initialService);
+    const successRef = useRef<HTMLDivElement>(null);
     const isBridal = mode === "bridal";
+
+    useEffect(() => {
+        if (sent) successRef.current?.focus();
+    }, [sent]);
 
     const submit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -25,13 +30,13 @@ export function AppointmentForm({ initialService = "", mode = "appointment", onC
     };
 
     if (sent) {
-        return <div className="form-success" role="status" tabIndex={-1}><span className="success-mark">A</span><h3>{isBridal ? "Your bridal enquiry is noted." : "Your appointment enquiry is noted."}</h3><p>This is a portfolio demo, so nothing has been sent or stored.</p></div>;
+        return <div ref={successRef} className="form-success" role="status" tabIndex={-1}><span className="success-mark">A</span><h3>{isBridal ? "Your bridal enquiry is noted." : "Your appointment enquiry is noted."}</h3><p>This is a portfolio demo, so nothing has been sent or stored.</p></div>;
     }
 
     return (
         <form className={`appointment-form${compact ? " appointment-form-compact" : ""}`} onSubmit={submit}>
             <label><span>Name</span><input name="name" autoComplete="name" required placeholder="Your name" /></label>
-            <label><span>Mobile / WhatsApp</span><input name="mobile" type="tel" autoComplete="tel" inputMode="tel" required placeholder="Your mobile number" /></label>
+            <label><span>Mobile / WhatsApp</span><input name="mobile" type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{7,}" title="Enter at least 7 digits, with an optional country code." required placeholder="Your mobile number" /></label>
             {isBridal ? (
                 <>
                     <label><span>Wedding date</span><input name="wedding-date" type="date" required /></label>

@@ -1,18 +1,9 @@
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { primaryLocation, primaryNavigation, footerDisclosure } from "../content/site";
 import { AppointmentForm } from "./appointment-form";
-
-type BookingContextValue = { openBooking: (service?: string) => void };
-
-const BookingContext = createContext<BookingContextValue | null>(null);
-
-export function useBooking() {
-    const context = useContext(BookingContext);
-    if (!context) throw new Error("useBooking must be used inside SiteShell");
-    return context;
-}
+import { BookingContext } from "./booking-context";
 
 export function Logo({ inverse = false }: { inverse?: boolean }) {
     return <Link className={`logo${inverse ? " logo-inverse" : ""}`} to="/" aria-label="Aurelle home"><span className="logo-word">Aurelle</span><span className="logo-sub">Hair {"\u00B7"} Beauty {"\u00B7"} Bridal</span></Link>;
@@ -28,13 +19,20 @@ export function SectionLabel({ number, children }: { number: string; children: R
 
 function BookingPanel({ open, onClose, initialService, returnFocus }: { open: boolean; onClose: () => void; initialService: string; returnFocus: () => void }) {
     const panelRef = useRef<HTMLDivElement>(null);
+    const close = useCallback(() => {
+        onClose();
+        window.setTimeout(returnFocus, 0);
+    }, [onClose, returnFocus]);
 
     useEffect(() => {
         if (!open) return;
         document.body.classList.add("modal-open");
         const firstFocusable = window.setTimeout(() => panelRef.current?.querySelector<HTMLElement>("input, select, textarea, button, [href]")?.focus(), 180);
         const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") onClose();
+            if (event.key === "Escape") {
+                event.preventDefault();
+                close();
+            }
             if (event.key !== "Tab") return;
             const focusable = panelRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
             if (!focusable?.length) return;
@@ -49,12 +47,7 @@ function BookingPanel({ open, onClose, initialService, returnFocus }: { open: bo
             document.removeEventListener("keydown", onKeyDown);
             window.clearTimeout(firstFocusable);
         };
-    }, [open, onClose]);
-
-    const close = () => {
-        onClose();
-        window.setTimeout(returnFocus, 0);
-    };
+    }, [close, open]);
 
     return (
         <div className={`booking-shell${open ? " is-open" : ""}`} aria-hidden={!open}>
@@ -76,6 +69,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     const [bookingService, setBookingService] = useState("");
     const [scrolled, setScrolled] = useState(false);
     const returnFocusRef = useRef<HTMLElement | null>(null);
+    const mobileMenuRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 40);
@@ -93,7 +87,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
     useEffect(() => {
         document.body.classList.remove("menu-open");
         if (location.hash) {
-            const anchor = window.setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+            const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+            const anchor = window.setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: motionPreference, block: "start" }), 0);
             return () => window.clearTimeout(anchor);
         }
         window.scrollTo({ top: 0, behavior: "auto" });
@@ -102,6 +97,25 @@ export function SiteShell({ children }: { children: ReactNode }) {
     useEffect(() => {
         document.body.classList.toggle("menu-open", menuOpen);
         return () => document.body.classList.remove("menu-open");
+    }, [menuOpen]);
+
+    useEffect(() => {
+        if (!menuOpen) return;
+        const focusTimer = window.setTimeout(() => mobileMenuRef.current?.querySelector<HTMLElement>("a[href], button:not([disabled])")?.focus(), 0);
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== "Tab") return;
+            const focusable = mobileMenuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+            if (!focusable?.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+            if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        };
+        document.addEventListener("keydown", onKeyDown);
+        return () => {
+            window.clearTimeout(focusTimer);
+            document.removeEventListener("keydown", onKeyDown);
+        };
     }, [menuOpen]);
 
     const openBooking = useCallback((service = "") => {
@@ -131,7 +145,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 </div>
             </header>
 
-            <div id="mobile-navigation" className={`mobile-menu${menuOpen ? " is-open" : ""}`} aria-hidden={!menuOpen}>
+            <div ref={mobileMenuRef} id="mobile-navigation" className={`mobile-menu${menuOpen ? " is-open" : ""}`} aria-hidden={!menuOpen} inert={!menuOpen}>
                 <nav aria-label="Mobile navigation">
                     {primaryNavigation.map(({ label, to }, index) => <Link key={label} to={to} aria-current={isActive(to) ? "page" : undefined} onClick={() => setMenuOpen(false)}><span>{String(index + 1).padStart(2, "0")}</span>{label}<Arrow /></Link>)}
                 </nav>
@@ -139,7 +153,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <p>South Delhi {"\u00B7"} Hair, beauty & bridal</p>
             </div>
 
-            <main id="main-content">{children}</main>
+            <main id="main-content" tabIndex={-1}>{children}</main>
 
             <footer className="site-footer">
                 <div className="footer-inner">
@@ -147,7 +161,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                     <div className="footer-links">
                         <div><span>Explore</span>{primaryNavigation.map(({ label, to }) => <Link key={label} to={to}>{label}</Link>)}</div>
                         <div><span>Services</span><Link to="/services#hair">Hair</Link><Link to="/services#beauty">Beauty</Link><Link to="/bridal">Bridal</Link><button onClick={() => openBooking("Occasion Makeup")}>Book appointment</button></div>
-                        <div><span>Connect</span><Link to="/contact">Contact</Link><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a><a href={primaryLocation.whatsappHref} target="_blank" rel="noreferrer">WhatsApp</a><a href={primaryLocation.phoneHref}>Call the studio</a></div>
+                        <div><span>Connect</span><Link to="/contact">Contact</Link><Link to="/gallery">Portfolio</Link><a href={primaryLocation.whatsappHref} target="_blank" rel="noreferrer">WhatsApp</a><a href={primaryLocation.phoneHref}>Call the studio</a></div>
                     </div>
                     <div className="footer-disclaimer" role="note" aria-label="Demo website notice"><strong>Portfolio concept</strong><p>{footerDisclosure}</p></div>
                     <div className="footer-bottom"><span>{"\u00A9"} 2026 Aurelle concept</span><span>New Delhi editorial salon concept</span><span>Website concept & development by Mayank Singh</span></div>
